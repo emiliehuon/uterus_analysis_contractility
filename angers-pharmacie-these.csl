@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="fr-FR" page-range-format="minimal" demote-non-dropping-particle="never">
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" default-locale="fr-FR" page-range-format="expanded" demote-non-dropping-particle="never">
   <info>
-    <title>Thèse d'exercice de pharmacie – Angers (ISO 690, numérique, 3 auteurs + et al.)</title>
-    <title-short>Thèse pharmacie Angers</title-short>
-    <id>http://www.zotero.org/styles/these-exercice-pharmacie-angers-perso</id>
-    <link href="http://www.zotero.org/styles/these-exercice-pharmacie-angers-perso" rel="self"/>
+    <title>Thèse pharmacie Angers v4 (ISO 690, numérique, 3 auteurs + et al., sans DOI)</title>
+    <title-short>Thèse pharmacie Angers v4</title-short>
+    <id>http://www.zotero.org/styles/these-pharmacie-angers-v4</id>
+    <link href="http://www.zotero.org/styles/these-pharmacie-angers-v4" rel="self"/>
     <author>
       <name>Style personnel d'après l'annexe 3 du livret de thèse 2025-2026 (Faculté de Santé d'Angers)</name>
     </author>
     <category citation-format="numeric"/>
     <category field="medicine"/>
     <summary>Références numérotées par ordre d'apparition ; 3 premiers auteurs puis et al. ; titres de revues en toutes lettres ; thèses et ouvrages avec les éléments demandés par le livret.</summary>
-    <updated>2026-11-21T00:00:00+00:00</updated>
+    <updated>2026-12-01T09:00:00+00:00</updated>
   </info>
 
   <!-- Auteurs d'articles : Nom Initiales, 3 premiers puis et al. -->
@@ -45,7 +45,23 @@
   </macro>
 
   <macro name="nb-pages">
-    <text variable="number-of-pages" suffix=" p"/>
+    <choose>
+      <if variable="number-of-pages">
+        <text variable="number-of-pages" suffix=" p"/>
+      </if>
+      <else-if type="thesis book" match="any">
+        <text variable="page" suffix=" p"/>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- Fin de référence d'une thèse : Année;ref:N p -->
+  <macro name="fin-these">
+    <group>
+      <text macro="annee"/>
+      <text variable="number" prefix=";"/>
+      <text macro="nb-pages" prefix=":"/>
+    </group>
   </macro>
 
   <macro name="edition">
@@ -80,17 +96,13 @@
     <text variable="number" prefix="n° "/>
   </macro>
 
-  <macro name="doi">
-    <text variable="DOI" prefix="doi : "/>
-  </macro>
-
   <macro name="revue">
     <choose>
       <if variable="container-title">
-        <text variable="container-title"/>
+        <text variable="container-title" font-style="italic"/>
       </if>
       <else>
-        <text variable="publisher"/>
+        <text variable="publisher" font-style="italic"/>
       </else>
     </choose>
   </macro>
@@ -108,17 +120,14 @@
     <layout suffix=".">
       <text variable="citation-number" suffix=". "/>
       <choose>
-        <!-- Thèse : Nom, Prénom. Titre. Date. Nb pages. Nature : discipline. Université. Ville. N° -->
+        <!-- Thèse : Nom, Prénom. Titre. Thèse d'exercice (italique). Université. Année;ref:N p -->
         <if type="thesis">
           <group delimiter=". ">
             <text macro="auteurs-complets"/>
             <text variable="title"/>
-            <text macro="annee"/>
-            <text macro="nb-pages"/>
-            <text variable="genre"/>
+            <text variable="genre" font-style="italic"/>
             <text variable="publisher"/>
-            <text variable="publisher-place"/>
-            <text macro="numero-soutenance"/>
+            <text macro="fin-these"/>
           </group>
         </if>
         <!-- Ouvrage : Nom, Prénom. Titre. N° éd. Lieu : éditeur, année. Nb pages -->
@@ -174,7 +183,6 @@
                 <text variable="page" prefix=":"/>
               </group>
             </group>
-            <text macro="doi"/>
           </group>
         </else>
       </choose>
